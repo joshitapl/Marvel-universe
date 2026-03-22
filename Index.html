@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Universe | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* ── HERO / BANNER ── */
+    .banner {
+      height: 100vh;
+      background: url('images/marvelbg.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg,
+        rgba(226,54,54,0.35) 0%,
+        rgba(0,0,0,0.72) 50%,
+        rgba(226,54,54,0.35) 100%);
+      background-size: 300% 300%;
+      animation: heroGlow 12s ease infinite;
+    }
+
+    @keyframes heroGlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      animation: bannerReveal 1s ease 0.3s both;
+    }
+
+    @keyframes bannerReveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-content .tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .banner-content h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(70px, 14vw, 140px);
+      font-weight: 700;
+      letter-spacing: 10px;
+      line-height: 1;
+      color: var(--white);
+      text-shadow: 0 0 60px rgba(226,54,54,0.6);
+    }
+
+    .banner-content h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 5vw, 42px);
+      font-weight: 400;
+      letter-spacing: 8px;
+      color: var(--red);
+      margin: 6px 0 24px;
+    }
+
+    .banner-content p {
+      max-width: 560px;
+      margin: 0 auto 36px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #ddd;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+      animation: bounce 2s ease infinite;
+    }
+    .scroll-hint span {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .scroll-hint .arrow { width: 20px; height: 20px; border-right: 2px solid white; border-bottom: 2px solid white; transform: rotate(45deg); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      background: var(--red);
+      padding: 0;
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .stat-item .label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-top: 4px;
+    }
+
+    /* ── FEATURED HEROES ── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+      padding: 20px 60px 60px;
+    }
+
+    .hero-card {
+      background: var(--dark2);
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid var(--gray);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+      cursor: pointer;
+    }
+    .hero-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 16px 40px var(--red-glow);
+      border-color: var(--red);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .hero-card:hover img { transform: scale(1.08); }
+
+    .hero-card-body { padding: 16px 12px; }
+    .hero-card-body h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .power-bar {
+      width: 85%;
+      height: 4px;
+      background: var(--gray);
+      border-radius: 4px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .power-fill {
+      height: 100%;
+      border-radius: 4px;
+      animation: fillBar 1.8s ease forwards;
+    }
+    @keyframes fillBar { from{width:0;} }
+
+    .ironman-bar  { width:90%; background: var(--red); }
+    .captain-bar  { width:85%; background: #3b5aa6; }
+    .thor-bar     { width:100%;background: var(--gold); }
+    .hulk-bar     { width:95%; background: #2ecc71; }
+    .strange-bar  { width:92%; background: #8e44ad; }
+    .loki-bar     { width:88%; background: #27ae60; }
+
+    /* ── EXPLORE BANNER ── */
+    .cta-strip {
+      background: var(--dark2);
+      border-top: 1px solid var(--gray);
+      border-bottom: 1px solid var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 50px 80px;
+      gap: 20px;
+    }
+    .cta-strip h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 32px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .cta-strip h2 span { color: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      .hero-grid { padding: 20px; grid-template-columns: repeat(2,1fr); }
+      .cta-strip { padding: 36px 24px; text-align: center; justify-content: center; }
+      .banner-content h1 { letter-spacing: 4px; }
+    }
+    @media(max-width:480px){
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo">Marvel</a>
+  <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="characters.html">Characters</a>
+    <a href="movies.html">Movies</a>
+    <a href="comics.html">Comics</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="login.html" class="nav-login">Login</a>
+  </nav>
+</header>
+
+<!-- HERO BANNER -->
+<section class="banner">
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <p class="tag">⭐ The Greatest Saga Ever Told</p>
+    <h1>MARVEL</h1>
+    <h2>UNIVERSE</h2>
+    <p>Explore the heroes, villains, and stories that have shaped pop culture for over 80 years.</p>
+    <a href="characters.html" class="btn-red">Explore Heroes</a>
+    <a href="movies.html" class="btn-outline">Watch Now</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="num">7000+</div>
+    <div class="label">Characters</div>
+  </div>
+  <div class="stat-item">
+    <div class="num">30+</div>
+    <div class="label">MCU Films</div>
+  </div>
+  <div class="stat-item">
+    <div class="num">80+</div>
+    <div class="label">Years of Comics</div>
+  </div>
+  <div class="stat-item">
+    <div class="num">$30B+</div>
+    <div class="label">Box Office</div>
+  </div>
+</div>
+
+<!-- FEATURED HEROES -->
+<section id="heroes">
+  <h2 class="section-title">Marvel <span>Characters</span></h2>
+  <p class="section-subtitle">Earth's Mightiest Heroes</p>
+
+  <div class="hero-grid">
+
+    <div class="hero-card">
+      <img src="images/ironman.jpg" alt="Iron Man">
+      <div class="hero-card-body">
+        <h3>Iron Man</h3>
+        <div class="power-bar"><div class="power-fill ironman-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="images/captain.jpg" alt="Captain America">
+      <div class="hero-card-body">
+        <h3>Captain America</h3>
+        <div class="power-bar"><div class="power-fill captain-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="images/thor.jpg" alt="Thor">
+      <div class="hero-card-body">
+        <h3>Thor</h3>
+        <div class="power-bar"><div class="power-fill thor-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="images/hulk.jpg" alt="Hulk">
+      <div class="hero-card-body">
+        <h3>Hulk</h3>
+        <div class="power-bar"><div class="power-fill hulk-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="images/drstrange.jpg" alt="Doctor Strange">
+      <div class="hero-card-body">
+        <h3>Doctor Strange</h3>
+        <div class="power-bar"><div class="power-fill strange-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="images/loki.jpg" alt="Loki">
+      <div class="hero-card-body">
+        <h3>Loki</h3>
+        <div class="power-bar"><div class="power-fill loki-bar"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <h2>Discover The Full <span>Marvel</span> Roster</h2>
+  <a href="characters.html" class="btn-red">See All Characters</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MARVEL</div>
+  <p>Marvel Fan Website | UID Project &nbsp;|&nbsp; All rights belong to Marvel Entertainment</p>
+</footer>
+
+</body>
+</html>

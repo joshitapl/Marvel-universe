@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Universe | Characters</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    .page-header {
+      background: linear-gradient(to bottom, rgba(226,54,54,0.15) 0%, transparent 100%),
+                  var(--dark2);
+      padding: 60px 40px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    /* CHARACTER GRID */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+      padding: 60px;
+    }
+
+    .char-card {
+      background: var(--dark2);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s;
+      position: relative;
+    }
+    .char-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 50px var(--red-glow);
+      border-color: var(--red);
+    }
+
+    .char-img-wrap {
+      overflow: hidden;
+      position: relative;
+      height: 320px;
+    }
+    .char-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .char-card:hover .char-img-wrap img { transform: scale(1.1); }
+
+    .char-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .char-body { padding: 22px 24px; }
+
+    .char-body h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .char-alias {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .char-body p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--light-gray);
+      margin-bottom: 18px;
+    }
+
+    .char-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-tag {
+      background: var(--dark3);
+      border: 1px solid var(--gray);
+      color: var(--light-gray);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .power-section { padding: 0 24px 22px; }
+    .power-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--light-gray);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .power-bar {
+      width: 100%;
+      height: 5px;
+      background: var(--gray);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .power-fill {
+      height: 100%;
+      border-radius: 5px;
+      animation: fillBar 1.8s ease forwards;
+    }
+    @keyframes fillBar { from { width: 0; } }
+
+    /* individual colors */
+    .ironman-fill  { width:90%; background: var(--red); }
+    .captain-fill  { width:85%; background: #3b5aa6; }
+    .loki-fill     { width:88%; background: #27ae60; }
+    .thor-fill     { width:100%;background: var(--gold); }
+    .hulk-fill     { width:95%; background: #2ecc71; }
+    .widow-fill    { width:82%; background: #888; }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .characters-grid { padding: 20px; gap: 20px; }
+    }
+    @media(max-width:480px){
+      .characters-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo">Marvel</a>
+  <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="characters.html" class="active">Characters</a>
+    <a href="movies.html">Movies</a>
+    <a href="comics.html">Comics</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="login.html" class="nav-login">Login</a>
+  </nav>
+</header>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h2 class="section-title">Marvel <span>Characters</span></h2>
+  <p class="section-subtitle">Discover the heroes and anti-heroes of the Marvel Universe</p>
+</div>
+
+<!-- CHARACTERS GRID -->
+<section>
+  <div class="characters-grid">
+
+    <!-- Iron Man -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="images/ironman.jpg" alt="Iron Man">
+        <span class="char-badge">Hero</span>
+      </div>
+      <div class="char-body">
+        <h3>Iron Man</h3>
+        <div class="char-alias">Tony Stark</div>
+        <p>Genius billionaire Tony Stark built an armored suit to escape captivity and became the armored Avenger. His intelligence and cutting-edge technology make him one of the most formidable heroes on Earth.</p>
+        <div class="char-stats">
+          <span class="stat-tag">Genius</span>
+          <span class="stat-tag">Tech</span>
+          <span class="stat-tag">Avenger</span>
+        </div>
+      </div>
+      <div class="power-section">
+        <div class="power-label"><span>Power Level</span><span>90%</span></div>
+        <div class="power-bar"><div class="power-fill ironman-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Captain America -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="images/captain.jpg" alt="Captain America">
+        <span class="char-badge">Hero</span>
+      </div>
+      <div class="char-body">
+        <h3>Captain America</h3>
+        <div class="char-alias">Steve Rogers</div>
+        <p>A frail kid from Brooklyn transformed into a super-soldier by the experimental super serum. Steve Rogers is the embodiment of courage, justice, and unwavering moral integrity.</p>
+        <div class="char-stats">
+          <span class="stat-tag">Super Soldier</span>
+          <span class="stat-tag">Shield</span>
+          <span class="stat-tag">Leader</span>
+        </div>
+      </div>
+      <div class="power-section">
+        <div class="power-label"><span>Power Level</span><span>85%</span></div>
+        <div class="power-bar"><div class="power-fill captain-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Thor -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="images/thor.jpg" alt="Thor">
+        <span class="char-badge">Hero</span>
+      </div>
+      <div class="char-body">
+        <h3>Thor</h3>
+        <div class="char-alias">The God of Thunder</div>
+        <p>The Asgardian god of thunder wields the enchanted hammer Mjolnir and commands lightning. Son of Odin and protector of the Nine Realms, Thor is one of the most powerful beings in existence.</p>
+        <div class="char-stats">
+          <span class="stat-tag">God</span>
+          <span class="stat-tag">Mjolnir</span>
+          <span class="stat-tag">Thunder</span>
+        </div>
+      </div>
+      <div class="power-section">
+        <div class="power-label"><span>Power Level</span><span>100%</span></div>
+        <div class="power-bar"><div class="power-fill thor-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Hulk -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="images/hulk.jpg" alt="Hulk">
+        <span class="char-badge">Hero</span>
+      </div>
+      <div class="char-body">
+        <h3>Hulk</h3>
+        <div class="char-alias">Bruce Banner</div>
+        <p>Exposed to gamma radiation, Dr. Bruce Banner transforms into the Incredible Hulk when enraged. The angrier he gets, the stronger he becomes — making him potentially the most powerful Avenger.</p>
+        <div class="char-stats">
+          <span class="stat-tag">Gamma</span>
+          <span class="stat-tag">Rage</span>
+          <span class="stat-tag">Strongest</span>
+        </div>
+      </div>
+      <div class="power-section">
+        <div class="power-label"><span>Power Level</span><span>95%</span></div>
+        <div class="power-bar"><div class="power-fill hulk-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Loki -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="images/loki.jpg" alt="Loki">
+        <span class="char-badge" style="background:#27ae60;">Anti-Hero</span>
+      </div>
+      <div class="char-body">
+        <h3>Loki</h3>
+        <div class="char-alias">The God of Mischief</div>
+        <p>Adopted son of Odin and brother of Thor, Loki is the cunning Asgardian god of mischief. His shifting alliances, magical abilities, and silver tongue make him unpredictable and deadly.</p>
+        <div class="char-stats">
+          <span class="stat-tag">Magic</span>
+          <span class="stat-tag">Shapeshifter</span>
+          <span class="stat-tag">Asgard</span>
+        </div>
+      </div>
+      <div class="power-section">
+        <div class="power-label"><span>Power Level</span><span>88%</span></div>
+        <div class="power-bar"><div class="power-fill loki-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Black Widow -->
+    <div class="char-card">
+      <div class="char-img-wrap">
+        <img src="images/blackwidow.jpg" alt="Black Widow">
+        <span class="char-badge">Hero</span>
+      </div>
+      <div class="char-body">
+        <h3>Black Widow</h3>
+        <div class="char-alias">Natasha Romanoff</div>
+        <p>A highly trained spy and former KGB assassin, Natasha Romanoff is the deadliest woman alive. Equipped with her iconic Widow's Bite gauntlets and unmatched martial arts skills.</p>
+        <div class="char-stats">
+          <span class="stat-tag">Spy</span>
+          <span class="stat-tag">Combat</span>
+          <span class="stat-tag">S.H.I.E.L.D</span>
+        </div>
+      </div>
+      <div class="power-section">
+        <div class="power-label"><span>Power Level</span><span>82%</span></div>
+        <div class="power-bar"><div class="power-fill widow-fill"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MARVEL</div>
+  <p>Marvel Fan Website | UID Project &nbsp;|&nbsp; All rights belong to Marvel Entertainment</p>
+</footer>
+
+</body>
+</html>

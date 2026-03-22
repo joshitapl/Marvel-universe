@@ -1,0 +1,229 @@
+/* ============================================
+   MARVEL UNIVERSE - GLOBAL STYLES
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+:root {
+  --red: #E23636;
+  --red-dark: #b71c1c;
+  --red-glow: rgba(226,54,54,0.45);
+  --black: #000000;
+  --dark: #0a0a0a;
+  --dark2: #111111;
+  --dark3: #1a1a1a;
+  --gray: #333333;
+  --light-gray: #aaaaaa;
+  --white: #ffffff;
+  --gold: #f5c518;
+}
+
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  animation: pageFadeIn 0.7s ease forwards;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  height: 70px;
+  background: rgba(0,0,0,0.97);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid var(--red);
+}
+
+.logo {
+  font-family: 'Oswald', sans-serif;
+  color: var(--red);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav { display: flex; align-items: center; }
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 24px 18px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a:hover, nav a.active { color: var(--white); }
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--red);
+  transition: width 0.35s ease;
+}
+nav a:hover::after, nav a.active::after { width: 100%; }
+
+.nav-login {
+  background: var(--red) !important;
+  color: var(--white) !important;
+  padding: 8px 22px !important;
+  border-radius: 3px;
+  margin-left: 16px;
+  transition: background 0.3s, transform 0.2s !important;
+}
+.nav-login:hover { background: var(--red-dark) !important; transform: translateY(-1px); }
+.nav-login::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 26px; height: 2px; background: var(--white); display: block; transition: 0.3s; }
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+.section-title {
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding-top: 80px;
+  padding-bottom: 6px;
+}
+.section-title span { color: var(--red); }
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px; height: 3px;
+  background: var(--red);
+  margin: 14px auto 0;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--light-gray);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 12px 0 50px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-red {
+  background: var(--red);
+  border: none;
+  padding: 14px 36px;
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  border-radius: 3px;
+  margin: 8px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-red:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--red-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--white);
+  padding: 14px 36px;
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 3px;
+  margin: 8px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--dark2);
+  border-top: 2px solid var(--gray);
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 100px;
+}
+.footer-logo {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  color: var(--red);
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+}
+footer p { color: var(--light-gray); font-size: 13px; letter-spacing: 1px; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 10px;
+  }
+  .hamburger { display: flex; }
+  nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: var(--dark2);
+    padding: 6px 0;
+  }
+  nav.open { display: flex; }
+  nav a { padding: 12px 20px; width: 100%; border-bottom: 1px solid var(--gray); }
+  nav a::after { display: none; }
+  .nav-login { margin-left: 0 !important; border-radius: 0 !important; }
+}

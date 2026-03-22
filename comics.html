@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Universe | Comics</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    .page-header {
+      background: linear-gradient(to bottom, rgba(226,54,54,0.15) 0%, transparent 100%),
+                  var(--dark2);
+      padding: 60px 40px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    /* COMICS GRID */
+    .comics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+      padding: 60px;
+    }
+
+    .comic-card {
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid var(--gray);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s;
+    }
+    .comic-card:hover {
+      transform: scale(1.06) translateY(-6px);
+      box-shadow: 0 20px 50px var(--red-glow);
+      border-color: var(--red);
+      z-index: 2;
+    }
+
+    .comic-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .comic-card:hover img { transform: scale(1.1); }
+
+    .comic-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 18px;
+    }
+    .comic-card:hover .comic-overlay { opacity: 1; }
+
+    .comic-overlay h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      transform: translateY(10px);
+      transition: transform 0.4s ease;
+    }
+    .comic-card:hover .comic-overlay h3 { transform: translateY(0); }
+
+    .comic-overlay p {
+      font-size: 13px;
+      color: #bbb;
+      line-height: 1.5;
+      transform: translateY(10px);
+      transition: transform 0.4s ease 0.05s;
+    }
+    .comic-card:hover .comic-overlay p { transform: translateY(0); }
+
+    .comic-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    /* INFO STRIP */
+    .info-strip {
+      background: var(--dark2);
+      border-top: 1px solid var(--gray);
+      border-bottom: 1px solid var(--gray);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .info-text h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .info-text h3 span { color: var(--red); }
+    .info-text p { color: var(--light-gray); line-height: 1.8; font-size: 15px; }
+
+    .info-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .fact-box {
+      background: var(--dark3);
+      border: 1px solid var(--gray);
+      border-radius: 6px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+    .fact-box:hover { border-color: var(--red); }
+    .fact-box .num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px;
+      color: var(--red);
+    }
+    .fact-box .desc {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-top: 4px;
+    }
+
+    @media(max-width:900px){
+      .info-strip { grid-template-columns: 1fr; padding: 40px 24px; }
+    }
+    @media(max-width:768px){
+      .comics-grid { padding: 20px; gap: 16px; }
+    }
+    @media(max-width:480px){
+      .comics-grid { grid-template-columns: repeat(2,1fr); }
+      .info-facts  { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo">Marvel</a>
+  <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="characters.html">Characters</a>
+    <a href="movies.html">Movies</a>
+    <a href="comics.html" class="active">Comics</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="login.html" class="nav-login">Login</a>
+  </nav>
+</header>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h2 class="section-title">Marvel <span>Comics</span></h2>
+  <p class="section-subtitle">Where it all began — the original stories</p>
+</div>
+
+<!-- COMICS GRID -->
+<section>
+  <div class="comics-grid">
+
+    <div class="comic-card">
+      <img src="images/spidermanComic.jpg" alt="Spider-Man">
+      <span class="comic-tag">Iconic</span>
+      <div class="comic-overlay">
+        <h3>Spider-Man</h3>
+        <p>Your friendly neighbourhood hero swings into action. With great power comes great responsibility.</p>
+      </div>
+    </div>
+
+    <div class="comic-card">
+      <img src="images/avengersComic.jpg" alt="Avengers">
+      <span class="comic-tag">Classic</span>
+      <div class="comic-overlay">
+        <h3>Avengers</h3>
+        <p>Earth's Mightiest Heroes assemble to combat threats no single hero could withstand.</p>
+      </div>
+    </div>
+
+    <div class="comic-card">
+      <img src="images/xmenComic.jpg" alt="X-Men">
+      <span class="comic-tag">Mutant</span>
+      <div class="comic-overlay">
+        <h3>X-Men</h3>
+        <p>Mutant heroes led by Professor X fight for a world that fears and hates them.</p>
+      </div>
+    </div>
+
+    <div class="comic-card">
+      <img src="images/ironcomics.jpg" alt="Iron Man Comics">
+      <span class="comic-tag">Armored</span>
+      <div class="comic-overlay">
+        <h3>Iron Man</h3>
+        <p>Tony Stark dons the red-and-gold armor in the original comic run that spawned a billion-dollar franchise.</p>
+      </div>
+    </div>
+
+    <div class="comic-card">
+      <img src="images/thorcomics.jpg" alt="Thor Comics">
+      <span class="comic-tag">Asgard</span>
+      <div class="comic-overlay">
+        <h3>Thor</h3>
+        <p>The God of Thunder's mythological adventures across the Nine Realms and beyond.</p>
+      </div>
+    </div>
+
+    <div class="comic-card">
+      <img src="images/hulkcomics.jpg" alt="Hulk Comics">
+      <span class="comic-tag">Gamma</span>
+      <div class="comic-overlay">
+        <h3>The Incredible Hulk</h3>
+        <p>Witness the transformation of Bruce Banner into the unstoppable engine of destruction.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<section class="info-strip">
+  <div class="info-text">
+    <h3>80+ Years of <span>Marvel</span> Comics</h3>
+    <p>Marvel Comics has been producing groundbreaking stories since 1939. From Timely Comics to the Marvel Comics Group, these stories have shaped an entire generation of storytelling, inspiring movies, TV shows, games, and merchandise worldwide.</p>
+  </div>
+  <div class="info-facts">
+    <div class="fact-box">
+      <div class="num">27,000+</div>
+      <div class="desc">Comic Issues</div>
+    </div>
+    <div class="fact-box">
+      <div class="num">7,000+</div>
+      <div class="desc">Characters</div>
+    </div>
+    <div class="fact-box">
+      <div class="num">1939</div>
+      <div class="desc">Founded</div>
+    </div>
+    <div class="fact-box">
+      <div class="num">80+</div>
+      <div class="desc">Years Running</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MARVEL</div>
+  <p>Marvel Fan Website | UID Project &nbsp;|&nbsp; All rights belong to Marvel Entertainment</p>
+</footer>
+
+</body>
+</html>
