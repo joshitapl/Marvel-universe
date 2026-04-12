@@ -19,10 +19,12 @@
     /* COMICS GRID */
     .comics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
       padding: 60px;
-    }
+      max-width: 1000px;
+      margin: auto;
+   }
 
     .comic-card {
       border-radius: 6px;
@@ -31,7 +33,11 @@
       cursor: pointer;
       border: 1px solid var(--gray);
       transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s;
+      height: 320px;
+      display: flex;
+      flex-direction: column;    
     }
+
     .comic-card:hover {
       transform: scale(1.06) translateY(-6px);
       box-shadow: 0 20px 50px var(--red-glow);
@@ -153,7 +159,6 @@
     @media(max-width:480px){
       .comics-grid { grid-template-columns: repeat(2,1fr); }
       .info-facts  { grid-template-columns: 1fr 1fr; }
-    }
   </style>
 </head>
 <body>

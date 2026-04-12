@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marvel Universe | Home</title>
+  <title>Marvel Universe</title>
   <link rel="stylesheet" href="style.css">
   <style>
 
@@ -19,7 +19,7 @@
       position: relative;
       overflow: hidden;
     }
-
+    /*animation for the gradient*/
     .banner-overlay {
       position: absolute;
       inset: 0;
@@ -163,11 +163,10 @@
     }
     .hero-card img {
       width: 100%;
-      height: 240px;
+      height: 260px;
       object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
-    }
+      object-position: top;       
+  }
     .hero-card:hover img { transform: scale(1.08); }
 
     .hero-card-body { padding: 16px 12px; }
@@ -254,15 +253,17 @@
 <section class="banner">
   <div class="banner-overlay"></div>
   <div class="banner-content">
-    <p class="tag">⭐ The Greatest Saga Ever Told</p>
+    <p class="tag">The Greatest Saga Ever Told</p>
     <h1>MARVEL</h1>
     <h2>UNIVERSE</h2>
-    <p>Explore the heroes, villains, and stories that have shaped pop culture for over 80 years.</p>
+    <p>Step into the <span>Marvel Universe</span> where legends rise, heroes fall, and destiny is forged in the face of chaos</p>
     <a href="characters.html" class="btn-red">Explore Heroes</a>
     <a href="movies.html" class="btn-outline">Watch Now</a>
+
     <!--Java script-->
     <button onclick="showMessage()" class="btn-red">Assemble</button>
     <p id="message"></p>
+    <audio id="assembleSound" src="audio/assemble.mp3"></audio>
     </div>
   <div class="scroll-hint">
     <span>Scroll</span>

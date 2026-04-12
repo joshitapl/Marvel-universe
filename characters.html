@@ -142,6 +142,8 @@
     .thor-fill     { width:100%;background: var(--gold); }
     .hulk-fill     { width:95%; background: #2ecc71; }
     .widow-fill    { width:82%; background: #888; }
+    .wanda-fill     { width:98%; background: #ff4da6; }
+   .strange-fill { width: 92%; background: #8e44ad;}
 
     /* RESPONSIVE */
     @media(max-width:768px){
@@ -311,15 +313,115 @@
         <div class="power-bar"><div class="power-fill widow-fill"></div></div>
       </div>
     </div>
+    <!-- Scarlet Witch -->
+<div class="char-card">
+  <div class="char-img-wrap">
+    <img src="images/wanda.jpg" alt="Scarlet Witch">
+    <span class="char-badge">Hero</span>
+  </div>
+  <div class="char-body">
+    <h3>Scarlet Witch</h3>
+    <div class="char-alias">Wanda Maximoff</div>
+    <p>Wanda Maximoff wields chaos magic capable of altering reality itself. One of the most powerful beings in the universe, her emotions can reshape the fabric of existence.</p>
+    <div class="char-stats">
+      <span class="stat-tag">Magic</span>
+      <span class="stat-tag">Reality</span>
+      <span class="stat-tag">Chaos</span>
+    </div>
+  </div>
+  <div class="power-section">
+    <div class="power-label"><span>Power Level</span><span>98%</span></div>
+    <div class="power-bar"><div class="power-fill wanda-fill"></div></div>
+  </div>
+</div>
+
+<!-- Doctor Strange -->
+<div class="char-card">
+  <div class="char-img-wrap">
+    <img src="images/drstrange.jpg" alt="Doctor Strange">
+    <span class="char-badge">Hero</span>
+  </div>
+  <div class="char-body">
+    <h3>Doctor Strange</h3>
+    <div class="char-alias">Sorcerer Supreme</div>
+    <p>Once a brilliant neurosurgeon, Stephen Strange became the Sorcerer Supreme after mastering the mystic arts. He protects reality using powerful spells and ancient knowledge.</p>
+    <div class="char-stats">
+      <span class="stat-tag">Magic</span>
+      <span class="stat-tag">Time</span>
+      <span class="stat-tag">Multiverse</span>
+    </div>
+  </div>
+  <div class="power-section">
+    <div class="power-label"><span>Power Level</span><span>92%</span></div>
+    <div class="power-bar"><div class="power-fill strange-fill"></div></div>
+  </div>
+</div>
 
   </div>
 </section>
 
+  <!-- ============================================
+     AVENGER QUIZ SECTION (ADD BELOW CHARACTERS)
+     ============================================ -->
+
+<h1 class="section-title">Avenger <span>Quiz</span></h1>
+<p class="section-subtitle">Find out which hero you are</p>
+
+<section class="quiz-section">
+  <div class="quiz-box">
+
+    <h2>Which Avenger Are You?</h2>
+
+    <!-- Question 1 -->
+    <div class="quiz-question">
+      <label>Choose a quality:</label>
+      <select id="q1">
+        <option value="">--Select--</option>
+        <option value="hulk">Strength</option>
+        <option value="ironman">Intelligence</option>
+        <option value="strange">Wisdom</option>
+        <option value="cap">Leadership</option>
+      </select>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="quiz-question">
+      <label>Your fighting style:</label>
+      <select id="q2">
+        <option value="">--Select--</option>
+        <option value="hulk">Smash</option>
+        <option value="ironman">Tech Gadgets</option>
+        <option value="strange">Magic</option>
+        <option value="cap">Shield Combat</option>
+      </select>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="quiz-question">
+      <label>Your personality:</label>
+      <select id="q3">
+        <option value="">--Select--</option>
+        <option value="hulk">Angry</option>
+        <option value="ironman">Confident</option>
+        <option value="strange">Calm</option>
+        <option value="cap">Honorable</option>
+      </select>
+    </div>
+
+    <!-- Button -->
+    <button class="btn-red" onclick="findAvenger()">Reveal Hero</button>
+
+    <!-- Result -->
+    <div id="result" class="quiz-result"></div>
+
+  </div>
+</section>
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">MARVEL</div>
   <p>Marvel Fan Website | UID Project &nbsp;|&nbsp; All  rights belong to Marvel Entertainment</p>
 </footer>
+<script src="script.js"></script>
 
 </body>
 </html>

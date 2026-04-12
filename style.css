@@ -1,6 +1,4 @@
-/* ============================================
-   MARVEL UNIVERSE - GLOBAL STYLES
-   ============================================ */
+
 
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap');
 
@@ -226,4 +224,76 @@ footer p { color: var(--light-gray); font-size: 13px; letter-spacing: 1px; }
   nav a { padding: 12px 20px; width: 100%; border-bottom: 1px solid var(--gray); }
   nav a::after { display: none; }
   .nav-login { margin-left: 0 !important; border-radius: 0 !important; }
+}
+/* ============================================
+   QUIZ SECTION (AVENGER QUIZ)
+   ============================================ */
+
+.quiz-section {
+  background: linear-gradient(to bottom, #0a0a0a, #111);
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.quiz-box {
+  background: var(--dark2);
+  border: 1px solid var(--gray);
+  border-radius: 10px;
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(226,54,54,0.2);
+  transition: transform 0.3s ease;
+}
+
+.quiz-box:hover {
+  transform: translateY(-5px);
+}
+
+.quiz-box h2 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.quiz-question {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.quiz-question label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--light-gray);
+}
+
+.quiz-question select {
+  width: 100%;
+  padding: 10px;
+  background: var(--dark3);
+  color: white;
+  border: 1px solid var(--gray);
+  border-radius: 5px;
+}
+
+.quiz-result {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--red);
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(226,54,54,0.6);
+}
+
+/* IMAGE STYLE */
+.result-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid var(--red);
+  box-shadow: 0 0 20px var(--red-glow);
 }
